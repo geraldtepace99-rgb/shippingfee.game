@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  --bg: #05070d;
+  --fg: #e8f0ff;
+  --accent: #5ce1ff;
+  --gold: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#game {
+  position: relative;
+  width: min(100vw, 480px);
+  height: min(100dvh, 720px);
+  background: radial-gradient(circle at 50% 0%, #0d1530 0%, var(--bg) 70%);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(92, 225, 255, 0.6);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(5, 7, 13, 0.72);
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#title {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+#message {
+  margin: 0;
+  max-width: 320px;
+  line-height: 1.5;
+  opacity: 0.85;
+  white-space: pre-line;
+}
+
+#startButton {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04121a;
+  cursor: pointer;
+}
+
+#startButton:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
