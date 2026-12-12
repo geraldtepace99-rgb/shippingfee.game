@@ -333,24 +333,70 @@
   }
 
   function drawShip() {
-    // Blink while invulnerable.
-    const blinkOff = invulnerable > 0 && Math.floor(invulnerable * 12) % 2 === 0;
-    if (blinkOff) return;
+  // Blink while invulnerable.
+  const blinkOff = invulnerable > 0 && Math.floor(invulnerable * 12) % 2 === 0;
+  if (blinkOff) return;
 
-    ctx.save();
-    ctx.translate(ship.x, ship.y);
-    ctx.fillStyle = "#5ce1ff";
-    ctx.shadowColor = "#5ce1ff";
-    ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.moveTo(0, -ship.h / 2);
-    ctx.lineTo(ship.w / 2, ship.h / 2);
-    ctx.lineTo(0, ship.h / 4);
-    ctx.lineTo(-ship.w / 2, ship.h / 2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
+  const hw = ship.w / 2;
+  const hh = ship.h / 2;
+  const w = ship.w;
+  const h = ship.h;
+  const flicker = 0.6 + 0.4 * Math.sin(performance.now() / 40);
+
+  ctx.save();
+  ctx.translate(ship.x, ship.y);
+
+  // Engine flame (behind the tail)
+  ctx.shadowColor = "#5ce1ff";
+  ctx.shadowBlur = 16;
+  ctx.fillStyle = "rgba(92, 225, 255, 0.85)";
+  ctx.beginPath();
+  ctx.moveTo(-w * 0.1, hh * 0.9);
+  ctx.lineTo(w * 0.1, hh * 0.9);
+  ctx.lineTo(0, hh + h * 0.35 * flicker);
+  ctx.closePath();
+  ctx.fill();
+
+  // Jet body: nose, swept wings, and tail fins
+  ctx.shadowBlur = 14;
+  ctx.shadowColor = "#5ce1ff";
+  ctx.fillStyle = "#dff6ff";
+  ctx.strokeStyle = "#5ce1ff";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(0, -hh);                      // nose
+  ctx.lineTo(w * 0.12, -hh * 0.35);        // right fuselage
+  ctx.lineTo(w * 0.12, hh * 0.1);          // wing root (front)
+  ctx.lineTo(hw, hh * 0.55);               // right wingtip (front)
+  ctx.lineTo(hw, hh * 0.72);               // right wingtip (back)
+  ctx.lineTo(w * 0.12, hh * 0.4);          // wing root (back)
+  ctx.lineTo(w * 0.12, hh * 0.7);          // right fuselage (rear)
+  ctx.lineTo(w * 0.3, hh);                 // right tail fin
+  ctx.lineTo(0, hh * 0.7);                 // tail notch
+  ctx.lineTo(-w * 0.3, hh);                // left tail fin
+  ctx.lineTo(-w * 0.12, hh * 0.7);         // left fuselage (rear)
+  ctx.lineTo(-w * 0.12, hh * 0.4);         // wing root (back)
+  ctx.lineTo(-hw, hh * 0.72);              // left wingtip (back)
+  ctx.lineTo(-hw, hh * 0.55);              // left wingtip (front)
+  ctx.lineTo(-w * 0.12, hh * 0.1);         // wing root (front)
+  ctx.lineTo(-w * 0.12, -hh * 0.35);       // left fuselage
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Cockpit canopy
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#0b3a5c";
+  ctx.beginPath();
+  ctx.ellipse(0, -hh * 0.25, w * 0.09, hh * 0.22, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+  ctx.beginPath();
+  ctx.ellipse(-w * 0.03, -hh * 0.32, w * 0.03, hh * 0.08, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
 
   function drawBullets() {
     ctx.fillStyle = "#ffd166";
